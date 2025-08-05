@@ -1,0 +1,22 @@
+{
+  "name": "java-dev",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "java-dev",                  // matches the service name in docker-compose
+  "workspaceFolder": "/app",              // inside container
+  "remoteUser": "gradle",                  // user from gradle base image
+  "customizations": {
+    // "jetbrains": {
+    //   "backend": "IntelliJ IDEA Ultimate",
+    //   "extensions": []
+    // },
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "redhat.java",
+        "vscjava.vscode-gradle"
+      ]
+    }
+  },
+  "postCreateCommand": "gradle --version", // quick check
+  "shutdownAction": "stopCompose"
+}

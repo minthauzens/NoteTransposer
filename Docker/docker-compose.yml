@@ -1,0 +1,12 @@
+services:
+  java-dev:
+    build:
+      context: ./java
+      dockerfile: Dockerfile
+    container_name: ${CONTAINER_NAME_PREFIX}-java-dev
+    volumes:
+      - ${PATH_TO_PROJECT}:${WORKDIR}
+      - ${PATH_TO_GRADLE_CACHE}:/home/gradle/.gradle
+    stdin_open: true
+    tty: true
+    command: bash
